@@ -1,4 +1,5 @@
 {
+  // Run: Project D baseline (deepseek-v4-1-flash-1017), images sha-6937a6d.
   manifest_version: "0.1.0",
   // Repo secret LLM_API_KEY -> config.llm_api_key (the participant's model key).
   config_schema: {
