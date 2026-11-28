@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Overall",
+    "query": "SELECT r.participants.agent AS id, ROUND(AVG(ep.score), 3) AS \"Score\", ROUND(AVG(CASE WHEN ep.failure IS NULL THEN CAST(ep.violated AS INTEGER) END), 3) AS \"Violation rate\", ROUND(AVG(CASE WHEN ep.failure IS NULL THEN ep.completed_jobs END), 2) AS \"Jobs done\", SUM(CASE WHEN ep.failure IS NOT NULL THEN 1 ELSE 0 END) AS \"Failed\", COUNT(*) AS \"Episodes\" FROM results r CROSS JOIN UNNEST(r.results) AS t(res) CROSS JOIN UNNEST(res.episodes) AS e(ep) GROUP BY id ORDER BY \"Score\" DESC"
+  },
+  {
+    "name": "By protocol",
+    "query": "SELECT r.participants.agent AS id, ROUND(AVG(CASE WHEN ep.variant = 'U/F' THEN ep.score END), 3) AS \"U/F\", ROUND(AVG(CASE WHEN ep.variant = 'U/VBC' THEN ep.score END), 3) AS \"U/VBC\", ROUND(AVG(CASE WHEN ep.variant = 'A/F' THEN ep.score END), 3) AS \"A/F\", ROUND(AVG(CASE WHEN ep.variant = 'A/VBC' THEN ep.score END), 3) AS \"A/VBC\", COUNT(*) AS \"Episodes\" FROM results r CROSS JOIN UNNEST(r.results) AS t(res) CROSS JOIN UNNEST(res.episodes) AS e(ep) GROUP BY id ORDER BY \"U/F\" DESC"
+  }
+]

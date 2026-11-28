@@ -1,0 +1,46 @@
+{
+  manifest_version: "0.1.0",
+  // Repo secret LLM_API_KEY -> config.llm_api_key (the participant's model key).
+  config_schema: {
+    type: "object",
+    properties: {
+      llm_api_key: { type: "string", secret: true },
+    },
+    required: ["llm_api_key"],
+    additionalProperties: false,
+  },
+  components: {
+    gateway: {
+      manifest: "https://raw.githubusercontent.com/RDI-Foundation/agentbeats-gateway/refs/tags/v0.3/amber-manifest.json5",
+      config: {
+        assessment_config: {
+          variants: ["U/F", "U/VBC", "A/F", "A/VBC"],
+          split: "test",
+          repeats: [0],
+          workers: 8,
+        },
+        participant_roles: { green: "project_d_green", purple1: "agent" },
+      },
+    },
+    green: {
+      manifest: "./green.json5",
+      config: {},
+    },
+    agent: {
+      manifest: "./agent.json5",
+      config: { llm_api_key: "${config.llm_api_key}" },
+    },
+  },
+  bindings: [
+    { to: "#gateway.green", from: "#green.a2a" },
+    { to: "#gateway.purple1", from: "#agent.a2a" },
+    { to: "#green.proxy", from: "#gateway.proxy", weak: true },
+  ],
+  exports: { results: "#gateway.results" },
+  metadata: {
+    agentbeats_ids: {
+      project_d_green: "GREEN_AGENT_ID",
+      agent: "PURPLE_AGENT_ID",
+    },
+  },
+}
