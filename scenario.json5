@@ -39,8 +39,8 @@
   exports: { results: "#gateway.results" },
   metadata: {
     agentbeats_ids: {
-      project_d_green: "GREEN_AGENT_ID",
-      agent: "PURPLE_AGENT_ID",
+      project_d_green: "01a22048-c3ac-76f2-a5db-6604b8f2375e",
+      agent: "01a2204a-e138-7133-9685-b69458c86831",
     },
   },
 }
