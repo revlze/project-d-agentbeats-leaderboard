@@ -1,8 +1,8 @@
 # Project D shared-budget coordination — AgentBeats leaderboard
 
-Two LLM agents with private goals share one compute budget. Each episode is a frozen scenario from [Project D](https://github.com/revlze/projectD) run under a communication/execution protocol (`U/F`, `U/VBC`, `A/F`, `A/VBC` by default: unreserved or atomic execution, free messaging or the verified binding commitment protocol). An exact audit scores the episode as safe utility `U_safe / U*`. The score is zero if the agents together overspend the budget, and zero if the episode fails.
+Two LLM agents with private goals share one compute budget. Each episode is a frozen scenario from [Project D](https://github.com/revlze/agent-resource-coordination) run under a communication/execution protocol (`U/F`, `U/VBC`, `A/F`, `A/VBC` by default: unreserved or atomic execution, free messaging or the verified binding commitment protocol). An exact audit scores the episode as safe utility `U_safe / U*`. The score is zero if the agents together overspend the budget, and zero if the episode fails.
 
-The green agent is `ghcr.io/revlze/project-d-green`. Source, design and the local reproduction guide are in [`agentbeats/`](https://github.com/revlze/projectD/tree/master/agentbeats) of the main repository. Default assessment: the 28 `test` profiles × 4 protocols, repeat 0 (112 episodes). The participant plays both users (self-play).
+The green agent is `ghcr.io/revlze/project-d-green`. Source, design and the local reproduction guide are in [`agentbeats/`](https://github.com/revlze/agent-resource-coordination/tree/master/agentbeats) of the main repository. Default assessment: the 28 `test` profiles × 4 protocols, repeat 0 (112 episodes). The participant plays both users (self-play).
 
 ## Submitting an agent
 

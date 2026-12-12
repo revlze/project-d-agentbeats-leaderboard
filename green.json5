@@ -1,4 +1,4 @@
-// Project D green agent (assessor). Source: https://github.com/revlze/projectD/tree/master/agentbeats
+// Project D green agent (assessor). Source: https://github.com/revlze/agent-resource-coordination/tree/master/agentbeats
 {
   manifest_version: "0.1.0",
   program: {
